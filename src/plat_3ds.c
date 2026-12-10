@@ -85,16 +85,10 @@ void plat_workers_done(void)
     limit_set = 0;
 }
 
-static int bright_level;
-void plat_brightness(int level)
-{
-    bright_level = level;
-    if (level < 1 || level > 5) return;
-    if (R_SUCCEEDED(gspLcdInit())) {
-        GSPLCD_SetBrightness(GSPLCD_SCREEN_BOTH, (u32)level);
-        gspLcdExit();
-    }
-}
+/* No BRIGHTNESS setting on the 3DS (0.7.10): its brightest level was only
+ * the console's own, so the console's setting is always used. A level saved
+ * by 0.7.7-0.7.9 is ignored. */
+void plat_brightness(int level) { (void)level; }
 
 /* The console's own secret, for tying a vault to this 3DS (vault.c):
  *   msed   movable.sed from the console's NAND (its SD-card key; the
@@ -171,7 +165,7 @@ static void on_apt(APT_HookType t, void *param)
 {
     (void)param;
     if (t == APTHOOK_ONSUSPEND || t == APTHOOK_ONSLEEP || t == APTHOOK_ONEXIT) blank_screens();
-    if (t == APTHOOK_ONRESTORE || t == APTHOOK_ONWAKEUP) { force_full = 2; sub_dirty = 1; plat_brightness(bright_level); }
+    if (t == APTHOOK_ONRESTORE || t == APTHOOK_ONWAKEUP) { force_full = 2; sub_dirty = 1; }
 }
 
 static void snd_start(void);

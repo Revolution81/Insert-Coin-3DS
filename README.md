@@ -6,11 +6,10 @@
 </p>
 
 > [!WARNING]
-> **v0.7.9: every phase of the Switch edition, plus the camera, 3D and a
+> **v0.7.10: every phase of the Switch edition, plus the camera, 3D and a
 > vault tied to the console.** Run on a real old 3DS: the camera, layout and
 > keyboard are confirmed there. Not yet confirmed on the console: the faster
-> drawing, the two-core unlock, brightness and the network after the stack
-> fix. Use signet or testnet.
+> drawing, the two-core unlock and the network after the stack fix. Use signet or testnet.
 
 ## What's different on a 3DS
 
@@ -109,10 +108,10 @@ SETUP › ABOUT shows how long the last unlock took and on how many cores.
 
 **SETUP › APPEARANCE** also has **BOX COLOR** (CLASSIC, EMERALD, GRAPE,
 RUBY, SUNSET, TEAL, ROSE, SLATE, MIDNIGHT, or CUSTOM with red/green/blue
-sliders, as on the Cardputer; Sir Signer's screens stay classic blue) and
-**BRIGHTNESS**, which sets both backlights, 1 to 5 as in
-the HOME menu, or SYSTEM to leave them alone. Power-saving mode (HOME menu
-settings) also dims the screens.
+sliders, as on the Cardputer; Sir Signer's screens stay classic blue). The
+screens keep the brightness set in the HOME Menu (there's no BRIGHTNESS
+setting in the app since v0.7.10: its brightest level was only the
+console's own).
 
 ## Controls
 
@@ -212,7 +211,7 @@ QR reader against the Cardputer's.
 ```
 src/plat_3ds.c  the 3DS (libctru): both screens, buttons, touch, PS RNG,
                 camera (CAMU), motion, battery, ndsp sound, soc sockets,
-                console key, brightness, the unlock's helper cores
+                console key, the unlock's helper cores
 icon48.png      the HOME Menu / Homebrew Launcher icon
 cia/            the CIA's settings (InsertCoin.rsf: title ID, services),
                 banner (the title screen) and jingle (the title fanfare)
