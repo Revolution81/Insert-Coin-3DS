@@ -11,6 +11,16 @@
 > keyboard are confirmed there. Not yet confirmed on the console: the faster
 > drawing, the two-core unlock and the network after the stack fix. Use signet or testnet.
 
+## Screenshots
+
+From the PC simulator (`tools/screenshots.py` in the core), a signet test wallet: the top screen over the bottom one, as on the console. On a real 3DS the top screen is in 3D; the last picture shows it for red-cyan glasses.
+
+<table>
+<tr><td align="center"><img src="docs/screenshots/1-title.png" width="230" alt="Title"><br><sub>Title</sub></td><td align="center"><img src="docs/screenshots/2-pin.png" width="230" alt="Unlock: the PIN"><br><sub>Unlock: the PIN</sub></td><td align="center"><img src="docs/screenshots/3-home.png" width="230" alt="Home, synced"><br><sub>Home, synced</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/4-receive.png" width="230" alt="Receive"><br><sub>Receive</sub></td><td align="center"><img src="docs/screenshots/5-history.png" width="230" alt="History"><br><sub>History</sub></td><td align="center"><img src="docs/screenshots/6-confirm-send.png" width="230" alt="The signer's CONFIRM SEND"><br><sub>The signer's CONFIRM SEND</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/7-setup.png" width="230" alt="SETUP"><br><sub>SETUP</sub></td><td align="center"><img src="docs/screenshots/8-coin-invaders.png" width="230" alt="COIN INVADERS (game PIN)"><br><sub>COIN INVADERS (game PIN)</sub></td><td align="center"><img src="docs/screenshots/9-title-3d-red-cyan.png" width="230" alt="The title in 3D (red-cyan glasses)"><br><sub>The title in 3D (red-cyan glasses)</sub></td></tr>
+</table>
+
 ## What's different on a 3DS
 
 **Two screens.** The app is on the **top screen**, filling it. SETUP ›
