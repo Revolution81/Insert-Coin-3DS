@@ -193,7 +193,7 @@ wallet on a games console). On top of that:
 
 Needs devkitPro (devkitARM, libctru, 3dstools); the CIA also needs
 makerom and bannertool. The code both editions share is the `engine/`
-submodule ([Insert-Coin-Consoles](https://github.com/Revolution81/Insert-Coin-Consoles)):
+submodule ([Insert-Coin-Modern](https://github.com/Revolution81/Insert-Coin-Modern)):
 
     git clone --recursive https://github.com/Revolution81/Insert-Coin-3DS
     cd Insert-Coin-3DS

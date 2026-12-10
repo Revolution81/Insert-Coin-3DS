@@ -1,7 +1,7 @@
 # Insert Coin - 3DS edition.
 #   make            build/InsertCoin.3dsx  (needs devkitPro: devkitARM, libctru, 3dstools)
 #   make cia        build/InsertCoin.cia   (also makerom and bannertool)
-# The shared code is the engine/ submodule (Insert-Coin-Consoles):
+# The shared code is the engine/ submodule (Insert-Coin-Modern):
 #   git clone --recursive ...   or   git submodule update --init
 IC        := engine
 include $(IC)/common.mk
