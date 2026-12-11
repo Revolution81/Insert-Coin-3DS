@@ -54,36 +54,34 @@ uint32_t plat_kdf_max_kib(void) { return 0; }    /* the vault probes with malloc
 /* Argon2 helpers: threads on core 1 (the old 3DS's second core, which an
  * app may use for up to 80% of the time while this runs) and core 2 (New
  * 3DS only: creating it fails elsewhere) */
-static Thread helpers[2];
-static int nhelpers, limit_set;
-static u32 old_limit;
+/* The unlock's helper core: only a New 3DS's third core (core 2), which an
+ * app may use freely. Never core 1, the system core: an app can borrow it
+ * only by raising its "CPU time limit" (APT_SetAppCpuTimeLimit), and while
+ * that is high the system's own services on core 1 (the network above all)
+ * crawl. 0.7.6-0.7.10 raised it to 80% for the unlock and, as the app had no
+ * limit before (0), never lowered it again: Wi-Fi then slowed everything to
+ * a halt and syncing never finished. The limit is never touched now; on an
+ * old 3DS the unlock runs on one core. */
+static Thread helper;
+static int nhelpers;
 int plat_workers_run(void (*fn)(void *), void *arg)
 {
+    bool n3ds = false;
     s32 prio = 0x30;
-    svcGetThreadPriority(&prio, CUR_THREAD_HANDLE);
-    if (!limit_set) {             /* once per hash, not at every sync point */
-        if (R_FAILED(APT_GetAppCpuTimeLimit(&old_limit))) old_limit = 0;
-        APT_SetAppCpuTimeLimit(80);
-        limit_set = 1;
-    }
     nhelpers = 0;
-    for (int core = 1; core <= 2; core++) {
-        Thread t = threadCreate((ThreadFunc)fn, arg, 32 * 1024, prio, core, false);
-        if (t) helpers[nhelpers++] = t;
-    }
+    if (R_FAILED(APT_CheckNew3DS(&n3ds)) || !n3ds) return 0;
+    svcGetThreadPriority(&prio, CUR_THREAD_HANDLE);
+    helper = threadCreate((ThreadFunc)fn, arg, 32 * 1024, prio, 2, false);
+    if (helper) nhelpers = 1;
     return nhelpers;
 }
 void plat_workers_wait(void)
 {
-    for (int i = 0; i < nhelpers; i++) { threadJoin(helpers[i], U64_MAX); threadFree(helpers[i]); }
+    if (nhelpers) { threadJoin(helper, U64_MAX); threadFree(helper); }
     nhelpers = 0;
 }
 uint64_t plat_real_ticks(void) { return plat_ticks(); }
-void plat_workers_done(void)
-{
-    if (limit_set && old_limit) APT_SetAppCpuTimeLimit(old_limit);
-    limit_set = 0;
-}
+void plat_workers_done(void) {}
 
 /* No BRIGHTNESS setting on the 3DS (0.7.10): its brightest level was only
  * the console's own, so the console's setting is always used. A level saved

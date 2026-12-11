@@ -6,7 +6,7 @@
 </p>
 
 > [!WARNING]
-> **v0.7.10: every phase of the Switch edition, plus the camera, 3D and a
+> **v0.7.11: every phase of the Switch edition, plus the camera, 3D and a
 > vault tied to the console.** Run on a real old 3DS: the camera, layout and
 > keyboard are confirmed there. Not yet confirmed on the console: the faster
 > drawing, the two-core unlock and the network after the stack fix. Use signet or testnet.
@@ -101,14 +101,14 @@ cost is kept in the vault, so vaults made before 0.7.5 unlock at their old
 the Switch or Cardputer doesn't fit an old 3DS: the app says so (TOO BIG
 HERE) **without counting a wrong PIN**; restore from your words instead.
 
-Argon2 runs on both of the 3DS's cores (three on a New 3DS): its four
-lanes are shared out, so the result is exactly the same, only sooner.
-An old 3DS's second core belongs to the system and lends an app only part
-of its time, and a lane can't be split, so a slow helper makes everything
-wait. Since v0.7.9 the app first races the cores for 20 ms and uses the
-second one only if it keeps up; it also stops using it part way if it falls
-behind. SETUP › ABOUT shows the last unlock's time split into the PIN check
-and the rest, and says if the other core was too slow.
+On a New 3DS, Argon2 also runs on the third core: its four lanes are
+shared out, so the result is exactly the same, only sooner (if that core
+falls behind, it stops helping). An old 3DS unlocks on one core. Its second
+core belongs to the system: borrowing it means raising the app's "CPU time
+limit", and while that is high the system's own work on that core, Wi-Fi
+above all, crawls. **v0.7.6 to v0.7.10 did that and never lowered it again,
+which made Wi-Fi slow everything to a halt and left syncing stuck;
+fixed in v0.7.11** (the limit is never touched now).
 
 Also quicker since v0.7.9: the seed's PBKDF2 (about twice as fast), the
 wallet's address keys kept in its sealed cache instead of worked out again
@@ -221,7 +221,7 @@ QR reader against the Cardputer's.
 ```
 src/plat_3ds.c  the 3DS (libctru): both screens, buttons, touch, PS RNG,
                 camera (CAMU), motion, battery, ndsp sound, soc sockets,
-                console key, the unlock's helper cores
+                console key, the unlock's helper core (New 3DS)
 icon48.png      the HOME Menu / Homebrew Launcher icon
 cia/            the CIA's settings (InsertCoin.rsf: title ID, services),
                 banner (the title screen) and jingle (the title fanfare)
